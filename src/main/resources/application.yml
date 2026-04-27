@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: safe-api
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+    timeout: 10000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+# 防盗刷配置
+anti-brush:
+  # IP限流配置
+  ip-rate-limit:
+    enabled: true
+    # 时间窗口（秒）
+    time-window: 60
+    # 最大请求次数
+    max-requests: 100
+    # 禁止时间（秒）
+    ban-time: 300
+  
+  # 签名验证配置
+  signature:
+    enabled: true
+    # 签名密钥
+    secret-key: your-secret-key-change-it
+    # 签名有效时间（秒）
+    expire-time: 300
+  
+  # 黑名单配置
+  blacklist:
+    enabled: true
+    # 默认黑名单IP
+    default-ips:
+      - 192.168.1.100
+      - 10.0.0.5
+
+# 日志配置
+logging:
+  level:
+    com.example.safeapi: DEBUG
+    org.springframework.web: INFO
