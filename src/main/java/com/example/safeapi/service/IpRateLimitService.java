@@ -70,11 +70,12 @@ public class IpRateLimitService {
     
     public Long getRemainingRequests(String ip) {
         String rateLimitKey = RATE_LIMIT_PREFIX + ip;
-        Long currentCount = (Long) redisTemplate.opsForValue().get(rateLimitKey);
-        if (currentCount == null) {
+        Object value = redisTemplate.opsForValue().get(rateLimitKey);
+        if (value == null) {
             return (long) properties.getIpRateLimit().getMaxRequests();
         }
-        return Math.max(0, properties.getIpRateLimit().getMaxRequests() - currentCount);
+        long currentCount = ((Number) value).longValue();
+        return Math.max(0, (long) properties.getIpRateLimit().getMaxRequests() - currentCount);
     }
     
     public Long getBanRemainingTime(String ip) {
